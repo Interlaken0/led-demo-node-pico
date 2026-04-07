@@ -14,7 +14,7 @@ const usb = require('usb');             // Detects and interacts with connected 
 // Constants and Configuration
 // -------------------------
 const DLL_NAME = 'LEDDemo64.dll';                     // Name of DLL containing LED functions
-const dllPath = path.join(__dirname, DLL_NAME);       // Absolute path to DLL, ensures correct location across OS
+const dllPath = path.join(__dirname, '..', 'lib', DLL_NAME);  // Absolute path to DLL in lib/ folder
 
 // LED states for readability
 const LED_OFF = 0;                                    // LED OFF constant
