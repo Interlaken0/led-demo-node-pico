@@ -1,6 +1,9 @@
 # Dependencies
 node_modules/
 
+# Binary libraries
+lib
+
 # Environment variables
 .env
 .env.local
