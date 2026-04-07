@@ -2,9 +2,43 @@
 ### Node.js to Raspberry Pi Pico via 64-bit Native DLL
 
 ## Overview
-This project is a high-integrity Windows 64-bit **Node.js command-line application** designed to control external hardware via a native C++ bridge. It serves as a vertical slice proof-of-concept for **JJ Confederation Ltd**, demonstrating the safe integration of managed JavaScript runtimes with unmanaged legacy drivers (`LEDDemo64.dll`).
+This project is a high-integrity Windows 64-bit **Node.js command-line application** designed to control external hardware via a native C bridge. It serves as a vertical slice proof-of-concept for **JJ Confederation Ltd**, demonstrating the safe integration of managed JavaScript runtimes with unmanaged legacy drivers (`LEDDemo64.dll`).
 
 The project prioritises **Operational Safety** and **Defensive Programming**, ensuring that hardware actuation is gated by rigorous USB "handshake" validation.
+
+---
+
+## Getting Started
+
+### Prerequisites
+- **Node.js v18.x+** (64-bit Windows)
+- **Windows 64-bit** OS
+- **Raspberry Pi Pico** with LED hardware connected
+
+### Installation
+
+1. **Clone the repository:**
+```bash
+git clone https://github.com/Interlaken0/led-demo-node-pico.git
+cd led-demo-node-pico
+```
+
+2. **Install dependencies:**
+```bash
+npm install
+```
+
+3. **Connect hardware:**
+   - Ensure your Raspberry Pi Pico is connected via USB
+   - Verify the device appears in Windows Device Manager
+
+### Running the Application
+
+```bash
+node src/main.js
+```
+
+The CLI will start and prompt for commands. Available commands: `on`, `off`, `status`, `exit`.
 
 ---
 
@@ -13,7 +47,7 @@ The project prioritises **Operational Safety** and **Defensive Programming**, en
 * **Interoperability:** `ffi-napi` – Native DLL bindings.
 * **Hardware Abstraction:** `usb` – USB device detection.
 * **Target Hardware:** Raspberry Pi Pico with external LED hardware.
-* **Driver Layer:** AMF-generated 64-bit C/C++ System Communications Driver.
+* **Driver Layer:** AMF-generated 64-bit C System Communications Driver.
 
 ---
 
@@ -30,7 +64,7 @@ The application follows a **layered architecture** to ensure separation of conce
 ---
 
 ## Command-Line Usage
-Once the application is running via `node main.js`, the following commands are available:
+Once the application is running via `node src/main.js`, the following commands are available:
 
 | Command | Action | Technical Impact |
 | :--- | :--- | :--- |
